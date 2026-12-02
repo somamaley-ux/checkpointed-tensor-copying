@@ -1,0 +1,6 @@
+name = "checkpointed_copying"
+version = "0.1.0"
+defaultTargets = ["CheckpointedCopying"]
+
+[[lean_lib]]
+name = "CheckpointedCopying"

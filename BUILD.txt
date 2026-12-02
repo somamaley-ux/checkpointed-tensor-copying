@@ -1,0 +1,31 @@
+Lean companion build receipt
+$ lean --version
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+exit 0
+$ lake --version
+Lake version 5.0.0-src+5045d00 (Lean version 4.34.1)
+exit 0
+$ lake build
+ℹ [2/3] Replayed CheckpointedCopying
+info: CheckpointedCopying.lean:303:0: 'CheckpointedCopying.checkpoint_cut_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CheckpointedCopying.lean:304:0: 'CheckpointedCopying.directEdges_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CheckpointedCopying.lean:305:0: 'CheckpointedCopying.directEdges_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CheckpointedCopying.lean:306:0: 'CheckpointedCopying.dyadic_stage_twice' depends on axioms: [propext, Quot.sound]
+info: CheckpointedCopying.lean:307:0: 'CheckpointedCopying.dyadic_total_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CheckpointedCopying.lean:309:0: 'CheckpointedCopying.dyadic_network_total_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CheckpointedCopying.lean:310:0: 'CheckpointedCopying.dyadic_network_total_achieved' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (3 jobs).
+exit 0
+$ lake env lean -DwarningAsError=true CheckpointedCopying.lean
+'CheckpointedCopying.checkpoint_cut_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheckpointedCopying.directEdges_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheckpointedCopying.directEdges_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheckpointedCopying.dyadic_stage_twice' depends on axioms: [propext, Quot.sound]
+'CheckpointedCopying.dyadic_total_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheckpointedCopying.dyadic_network_total_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheckpointedCopying.dyadic_network_total_achieved' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+6f57a1bb91433a7e633ecee469610b9b740f91eb693ab8d8fe3250e3d18a49f2  CheckpointedCopying.lean
+7a8cd76ec82c29438aa7a02eb7b9430f7691b4b117769246d4a69f739d9c9102  lakefile.toml
+d5edba4e4b8faad9c1baeadb265716d20d03be4d1a2647dc5e35b0c0325bea7b  lean-toolchain
+b8c1594c117d128f442b5724c59e9158e6f4b52ed3376e058d523a2733246167  lake-manifest.json
